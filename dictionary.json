@@ -1,0 +1,10 @@
+{
+    "obby": ["obby", "obstacle", "parkour", "course", "jump", "jumping", "challenge"],
+    "tower": ["tower", "pillar", "castle", "skyscraper", "column", "monument", "fortress"],
+    "bridge": ["bridge", "pathway", "walkway", "crossing", "span", "viaduct"],
+    "wall": ["wall", "fence", "barricade", "partition"],
+    "stairs": ["stairs", "staircase", "steps", "ramp"],
+    "neon": ["neon", "glowing", "bright", "light", "laser"],
+    "chaos": ["crooked", "ruined", "chaotic", "messy", "random"]
+}
+
