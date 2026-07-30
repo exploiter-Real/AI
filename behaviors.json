@@ -27,7 +27,7 @@
     "description": "Rapidly changes transparency up and down to create a shimmering effect.",
     "code": "local p = script.Parent; while true do p.Transparency = math.random(0, 8) / 10; task.wait(0.1); end"
   },
-  "地震 (Shake)": {
+  "Shake": {
     "description": "Vibrates violently back and forth like an earthquake hazard.",
     "code": "local p = script.Parent; local orig = p.Position; while true do p.Position = orig + Vector3.new(math.random(-1,1)*0.3, math.random(-1,1)*0.3, math.random(-1,1)*0.3); task.wait(0.03); end"
   },
@@ -58,6 +58,18 @@
   "Ghost": {
     "description": "Fades completely invisible and visible alternately.",
     "code": "local p = script.Parent; while true do p.Transparency = 0.8; task.wait(1); p.Transparency = 0.1; task.wait(1); end"
+  },
+  "ComputerScreen": {
+    "description": "Acts as an active terminal screen that displays dynamic command-line text or code scrolling.",
+    "code": "local p = script.Parent; local surface = p:FindFirstChildOfClass('SurfaceGui') or Instance.new('SurfaceGui', p); surface.Face = Enum.NormalId.Front; local textLabel = surface:FindFirstChildOfClass('TextLabel') or Instance.new('TextLabel', surface); textLabel.Size = UDim2.new(1,0,1,0); textLabel.BackgroundTransparency = 1; textLabel.TextColor3 = Color3.fromRGB(0, 255, 0); textLabel.TextScaled = true; textLabel.Font = Enum.Font.Code; local logs = {'SYSTEM BOOT...', 'CPU OK', 'LOADING KERNEL...', 'MEMORY 64KB OK', 'READY FOR INPUT >'}; while true do textLabel.Text = logs[math.random(1, #logs)]; task.wait(2); end"
+  },
+  "ComputerKeyboard": {
+    "description": "An interactive peripheral button that triggers a click effect and flashes when pressed.",
+    "code": "local p = script.Parent; local origColor = p.Color; p.Touched:Connect(function(hit) p.Color = Color3.fromRGB(255, 255, 255); task.wait(0.1); p.Color = origColor; end)"
+  },
+  "CPUProcessor": {
+    "description": "A processing core component that blinks rapidly with neon pulses to simulate data computation load.",
+    "code": "local p = script.Parent; while true do p.Color = Color3.fromRGB(math.random(0,50), math.random(150,255), math.random(200,255)); task.wait(math.random(10, 30) / 100); end"
   }
 }
 
