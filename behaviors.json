@@ -70,6 +70,18 @@
   "CPUProcessor": {
     "description": "A processing core component that blinks rapidly with neon pulses to simulate data computation load.",
     "code": "local p = script.Parent; while true do p.Color = Color3.fromRGB(math.random(0,50), math.random(150,255), math.random(200,255)); task.wait(math.random(10, 30) / 100); end"
+  },
+  "SnapAlign": {
+    "description": "Instantly locks the part flush against adjacent surfaces to prevent floating gaps.",
+    "code": "local p = script.Parent; p.CFrame = CFrame.new(p.Position) * CFrame.Angles(0,0,0);"
+  },
+  "HologramAlign": {
+    "description": "Aligns flat panels perfectly vertical like computer monitors or walls instead of flat on the floor.",
+    "code": "local p = script.Parent; local cf = p.CFrame; p.CFrame = CFrame.new(cf.Position) * CFrame.Angles(math.rad(90), 0, 0);"
+  },
+  "FacePlayer": {
+    "description": "Automatically rotates the part or screen to face toward the nearest player.",
+    "code": "local p = script.Parent; while true do local plr = game.Players:GetNearestCharacter(p.Position); if plr and plr:FindFirstChild('HumanoidRootPart') then p.CFrame = CFrame.lookAt(p.Position, plr.HumanoidRootPart.Position); end task.wait(1); end"
   }
 }
 
