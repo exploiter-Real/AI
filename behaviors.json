@@ -1,0 +1,63 @@
+{
+  "Spin": {
+    "description": "Continuously rotates the part around the Y-axis like a fan or wheel.",
+    "code": "local p = script.Parent; local s = script:GetAttribute('Speed') or 1; while true do p.CFrame = p.CFrame * CFrame.Angles(0, math.rad(s), 0); task.wait(0.03); end"
+  },
+  "Pulse": {
+    "description": "Flashes the part's color rapidly between random neon hues.",
+    "code": "local p = script.Parent; while true do p.Color = Color3.fromRGB(math.random(0,255), math.random(0,255), math.random(0,255)); task.wait(0.5); end"
+  },
+  "Float": {
+    "description": "Bobs the part up and down smoothly like a hover platform.",
+    "code": "local p = script.Parent; local o = p.Position.Y; local t = 0; while true do t = t + 0.05; p.Position = Vector3.new(p.Position.X, o + math.sin(t * 3) * 2, p.Position.Z); task.wait(0.05); end"
+  },
+  "Wobble": {
+    "description": "Tilts and sways side to side erratically like unstable energy.",
+    "code": "local p = script.Parent; while true do p.CFrame = p.CFrame * CFrame.Angles(math.rad(math.random(-5,5)), 0, math.rad(math.random(-5,5))); task.wait(0.1); end"
+  },
+  "Orbit": {
+    "description": "Jitters in a small micro-circle loop around its spawn point.",
+    "code": "local p = script.Parent; local origin = p.Position; local i = 0; while true do i = i + 0.2; p.Position = origin + Vector3.new(math.sin(i)*1.5, 0, math.cos(i)*1.5); task.wait(0.03); end"
+  },
+  "GrowShrink": {
+    "description": "Pulses the physical size of the part larger and smaller continuously.",
+    "code": "local p = script.Parent; local origSize = p.Size; local t = 0; while true do t = t + 0.1; local scale = 1 + math.sin(t) * 0.3; p.Size = origSize * scale; task.wait(0.05); end"
+  },
+  "Fountain": {
+    "description": "Rapidly changes transparency up and down to create a shimmering effect.",
+    "code": "local p = script.Parent; while true do p.Transparency = math.random(0, 8) / 10; task.wait(0.1); end"
+  },
+  "地震 (Shake)": {
+    "description": "Vibrates violently back and forth like an earthquake hazard.",
+    "code": "local p = script.Parent; local orig = p.Position; while true do p.Position = orig + Vector3.new(math.random(-1,1)*0.3, math.random(-1,1)*0.3, math.random(-1,1)*0.3); task.wait(0.03); end"
+  },
+  "Bounce": {
+    "description": "Fast vertical snapping motion like a bouncing spring.",
+    "code": "local p = script.Parent; local o = p.Position.Y; while true do p.Position = Vector3.new(p.Position.X, o + math.abs(math.sin(tick() * 5)) * 3, p.Position.Z); task.wait(0.03); end"
+  },
+  "RainbowFade": {
+    "description": "Smoothly transitions color through the color spectrum over time.",
+    "code": "local p = script.Parent; local h = 0; while true do h = (h + 0.01) % 1; p.Color = Color3.fromHSV(h, 1, 1); task.wait(0.05); end"
+  },
+  "TiltMaster": {
+    "description": "Slowly rolls and loops sideways continuously on the X axis.",
+    "code": "local p = script.Parent; local s = script:GetAttribute('Speed') or 1; while true do p.CFrame = p.CFrame * CFrame.Angles(math.rad(s), 0, 0); task.wait(0.03); end"
+  },
+  "Zipper": {
+    "description": "Rapidly teleports slightly left and right like a glitching object.",
+    "code": "local p = script.Parent; local o = p.Position; while true do p.Position = o + Vector3.new(math.random(-2,2), 0, math.random(-2,2)); task.wait(0.08); end"
+  },
+  "Heartbeat": {
+    "description": "A sharp, pulsing size contraction and expansion like a living heart.",
+    "code": "local p = script.Parent; local sz = p.Size; while true do p.Size = sz * 1.2; task.wait(0.1); p.Size = sz; task.wait(0.4); end"
+  },
+  "Pendulum": {
+    "description": "Swings smoothly back and forth like a clock pendulum.",
+    "code": "local p = script.Parent; local o = p.CFrame; while true do local angle = math.sin(tick() * 3) * 0.5; p.CFrame = o * CFrame.Angles(0, 0, angle); task.wait(0.03); end"
+  },
+  "Ghost": {
+    "description": "Fades completely invisible and visible alternately.",
+    "code": "local p = script.Parent; while true do p.Transparency = 0.8; task.wait(1); p.Transparency = 0.1; task.wait(1); end"
+  }
+}
+
